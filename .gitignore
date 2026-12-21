@@ -31,6 +31,11 @@ yarn-error.log
 # Database dumps & internal artifacts
 *.sql
 /screenshots_kp
+/AUDIT_REPORT.md
+/Panduan_Lengkap_Alur_Proses_KP.docx
+/boost.json
+/.mcp.json
+/pnpm-workspace.yaml
 
 # Hanya upload prototipe HTML Tugas 4 (dokumen soal & laporan Tugas 3-7 tidak di-upload)
 /public/tugas kripto/*
