@@ -1,11 +1,6 @@
 # Mentora — Modul Enkripsi & Verifikasi Surat Pengantar KP/MBKM
 
-Aplikasi web **Mentora** (Fakultas Teknologi Cerdas, Universitas Dian Nuswantoro) berbasis **Laravel** dan **Vue.js (Inertia)** dengan fitur keamanan **Authenticated Encryption (`AES-256-GCM`)** dan **derivasi kunci (`HKDF-SHA256`)** untuk melindungi **token QR Code verifikasi keaslian surat pengantar Kerja Praktik (KP) dan MBKM**.
-
-> **Proyek Capstone UAS Mata Kuliah Kriptografi — Semester 5**
-> - **Tim:** Mentora
-> - **Anggota:** Elfiantara Dwi Kurniawan (`A11.2026.16750`)
-> - **Jalur Proyek:** Implementasi Kriptografi pada Aplikasi
+Aplikasi web **Mentora** (Fakultas Teknologi Cerdas, Universitas Dian Nuswantoro) berbasis **Laravel** dan **Vue.js (Inertia)** dengan fitur keamanan **Authenticated Encryption (`AES-256-GCM`)** dan **derivasi kunci (`HKDF-SHA256`)** untuk melindungi **token QR Code verifikasi keaslian surat pengantar Kerja Praktik (KP) dan MBKM**
 
 ---
 
