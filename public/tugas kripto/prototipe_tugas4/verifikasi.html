@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototipe Mentora — Verifikasi Surat Publik</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="../../image/logo.png" alt="Logo UDINUS" />
+                <div>
+                    <div class="brand-title">MENTORA</div>
+                    <div class="brand-sub">FTC · UDINUS</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Penerbitan Surat</a>
+                <a href="cetak.html">Pratinjau Surat &amp; QR</a>
+                <a href="verifikasi.html" class="active">Verifikasi Publik</a>
+            </nav>
+            <div class="sidebar-note">
+                <strong>Prototipe Tugas 4</strong><br />
+                Simulasi tiga status halaman verifikasi publik tanpa login untuk perusahaan mitra.
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Halaman Verifikasi Publik (Perusahaan Mitra)</h1>
+                    <p>Coba simulasi status verifikasi: token valid, token dimodifikasi, atau input manual</p>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" type="button" onclick="setState('idle')">Idle</button>
+                    <button class="tab" type="button" onclick="setState('valid')">Valid</button>
+                    <button class="tab" type="button" onclick="setState('tampered')">Tampered / Invalid</button>
+                </div>
+            </header>
+
+            <section class="verify-card">
+                <div class="verify-header">
+                    <img src="../../image/logo.png" alt="Logo UDINUS" />
+                    <div>
+                        <div class="muted">Fakultas Teknologi Cerdas · Universitas Dian Nuswantoro</div>
+                        <h2>Verifikasi Surat Pengantar</h2>
+                    </div>
+                </div>
+
+                <div id="status-banner" class="banner hidden"></div>
+
+                <div id="valid-body" class="verify-body hidden">
+                    <dl class="detail-list">
+                        <div><dt>Jenis Surat</dt><dd>Surat Pengantar Kerja Praktik (KP)</dd></div>
+                        <div><dt>Nomor Surat</dt><dd><strong>045/FTC-UDINUS/KP/XII/2026</strong></dd></div>
+                        <div><dt>Tanggal Surat</dt><dd>21 Desember 2026</dd></div>
+                        <div><dt>Instansi Tujuan</dt><dd>PT Nusantara Digital — Semarang</dd></div>
+                        <div><dt>Periode</dt><dd>1 Februari 2027 s.d. 31 Mei 2027</dd></div>
+                    </dl>
+                    <details class="crypto-details">
+                        <summary>Rincian Teknis Verifikasi Kriptografi (AES-256-GCM · HKDF-SHA256)</summary>
+                        <div class="crypto-grid mono">
+                            <div><span>Algoritma:</span> AES-256-GCM (v1)</div>
+                            <div><span>KDF:</span> HKDF-SHA256 (salt 16B)</div>
+                            <div><span>IV / Nonce:</span> 96 bit (simulasi acak)</div>
+                            <div><span>Auth Tag:</span> 128 bit (terverifikasi)</div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="form-body" class="verify-body">
+                    <p class="muted">Pindai QR Code pada surat pengantar cetak, atau masukkan tautan/kode verifikasi secara manual.</p>
+                    <textarea id="token-input" rows="3" placeholder="Tempel tautan atau token Base64URL terenkripsi...">https://mentora.udinus.ac.id/verifikasi-surat?token=AVPzY6YI98h3i4trUTg2nWbunSAMLDlZ8IXTF08NsVA...</textarea>
+                    <div class="actions-row">
+                        <button class="btn-sm primary" type="button" onclick="simulateVerify()">Verifikasi Token</button>
+                        <button class="btn-sm" type="button" onclick="simulateTamper()">Simulasi Ubah 1 Karakter</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const validToken = 'https://mentora.udinus.ac.id/verifikasi-surat?token=AVPzY6YI98h3i4trUTg2nWbunSAMLDlZ8IXTF08NsVA...';
+        function setState(state) {
+            const banner = document.getElementById('status-banner');
+            const validBody = document.getElementById('valid-body');
+            const formBody = document.getElementById('form-body');
+            document.querySelectorAll('.topbar .tab').forEach(b => b.classList.remove('active'));
+            const idx = { idle: 0, valid: 1, tampered: 2 }[state];
+            document.querySelectorAll('.topbar .tab')[idx].classList.add('active');
+
+            if (state === 'idle') {
+                banner.className = 'banner hidden';
+                validBody.classList.add('hidden');
+                formBody.classList.remove('hidden');
+            } else if (state === 'valid') {
+                banner.className = 'banner ok';
+                banner.innerHTML = '<strong>Surat Terverifikasi</strong><br />Simulasi: Tag AES-256-GCM cocok dan metadata sesuai dengan data resmi sistem.';
+                validBody.classList.remove('hidden');
+                formBody.classList.add('hidden');
+            } else {
+                banner.className = 'banner bad';
+                banner.innerHTML = '<strong>Tidak Valid</strong><br />Simulasi: Verifikasi authentication tag AES-256-GCM gagal karena token diubah atau tidak sah.';
+                validBody.classList.add('hidden');
+                formBody.classList.remove('hidden');
+            }
+        }
+        function simulateVerify() {
+            const val = document.getElementById('token-input').value.trim();
+            setState(val === validToken ? 'valid' : 'tampered');
+        }
+        function simulateTamper() {
+            document.getElementById('token-input').value = validToken.slice(0, -1) + 'X';
+            setState('tampered');
+        }
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('state') === 'valid') setState('valid');
+    </script>
+</body>
+</html>
+

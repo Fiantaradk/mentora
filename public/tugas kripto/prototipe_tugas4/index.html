@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototipe Mentora — Penerbitan Surat Pengantar KP/MBKM</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="../../image/logo.png" alt="Logo UDINUS" />
+                <div>
+                    <div class="brand-title">MENTORA</div>
+                    <div class="brand-sub">FTC · UDINUS</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active">Penerbitan Surat</a>
+                <a href="cetak.html">Pratinjau Surat &amp; QR</a>
+                <a href="verifikasi.html">Verifikasi Publik</a>
+            </nav>
+            <div class="sidebar-note">
+                <strong>Prototipe Tugas 4</strong><br />
+                Antarmuka statis HTML/CSS/JS tanpa backend. Seluruh data &amp; kunci bersifat simulasi.
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Penerbitan Surat Pengantar KP &amp; MBKM</h1>
+                    <p>Pengelolaan nomor surat dan pembangkitan token QR terenkripsi AES-256-GCM</p>
+                </div>
+                <span class="badge-crypto">AES-256-GCM · HKDF-SHA256</span>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Pengajuan</div>
+                    <div class="stat-value">18</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Menunggu Sekretariat</div>
+                    <div class="stat-value amber">4</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">On Process</div>
+                    <div class="stat-value blue">5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Surat Diterbitkan (Ber-QR)</div>
+                    <div class="stat-value green">9</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Daftar Pengajuan Surat Pengantar (Data Uji)</h2>
+                    <div class="tabs">
+                        <button class="tab active" data-filter="all">Semua</button>
+                        <button class="tab" data-filter="KP">KP</button>
+                        <button class="tab" data-filter="MBKM">MBKM</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Jenis</th>
+                                <th>No. Surat</th>
+                                <th>Mahasiswa</th>
+                                <th>Perusahaan Tujuan</th>
+                                <th>Periode</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="surat-rows">
+                            <tr data-jenis="KP">
+                                <td><span class="pill kp">KP</span></td>
+                                <td class="mono">045/FTC-UDINUS/KP/XII/2026</td>
+                                <td><strong>Elfiantara Dwi K.</strong><br /><span class="muted">A11.2026.16750</span></td>
+                                <td>PT Nusantara Digital</td>
+                                <td>1 Feb – 31 Mei 2027</td>
+                                <td><span class="status ok">SURAT DITERBITKAN</span></td>
+                                <td><a class="btn-sm primary" href="cetak.html">Cetak &amp; QR</a></td>
+                            </tr>
+                            <tr data-jenis="MBKM">
+                                <td><span class="pill mbkm">MBKM</span></td>
+                                <td class="mono">046/FTC-UDINUS/MBKM/XII/2026</td>
+                                <td><strong>Contoh Mahasiswa 2</strong><br /><span class="muted">E12.2026.00012</span></td>
+                                <td>PT Inovasi Cerdas</td>
+                                <td>1 Mar – 30 Jun 2027</td>
+                                <td><span class="status ok">SURAT DITERBITKAN</span></td>
+                                <td><a class="btn-sm primary" href="cetak.html?jenis=mbkm">Cetak &amp; QR</a></td>
+                            </tr>
+                            <tr data-jenis="KP">
+                                <td><span class="pill kp">KP</span></td>
+                                <td class="mono muted">Belum diterbitkan</td>
+                                <td><strong>Contoh Mahasiswa 3</strong><br /><span class="muted">E11.2026.00034</span></td>
+                                <td>PT Karya Teknologi</td>
+                                <td>15 Feb – 15 Jun 2027</td>
+                                <td><span class="status wait">MENUNGGU SEKRETARIAT</span></td>
+                                <td><button class="btn-sm" type="button" onclick="openIssueModal()">Terbitkan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card info-panel">
+                <h2>Alur Perlindungan Kriptografi yang Direncanakan</h2>
+                <div class="flow-steps">
+                    <div class="step"><strong>1. Input Metadata</strong><span>Admin menerbitkan nomor surat KP/MBKM</span></div>
+                    <div class="step"><strong>2. HKDF-SHA256</strong><span>Master key + salt 16B → kunci 256-bit unik</span></div>
+                    <div class="step"><strong>3. AES-256-GCM</strong><span>Enkripsi + IV 96-bit + AAD → tag 128-bit</span></div>
+                    <div class="step"><strong>4. QR Verification</strong><span>Token Base64URL disematkan sebagai QR Code</span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <h3>Simulasi Penerbitan Nomor Surat</h3>
+            <p class="muted">Pada implementasi penuh (Tugas 5), sistem menyimpan nomor surat ke basis data dan menghasilkan token AES-256-GCM secara otomatis.</p>
+            <label>Nomor Surat</label>
+            <input type="text" value="047/FTC-UDINUS/KP/XII/2026" />
+            <label>Tanggal Penerbitan</label>
+            <input type="date" value="2026-12-21" />
+            <div class="modal-actions">
+                <button class="btn-sm" type="button" onclick="closeIssueModal()">Tutup</button>
+                <a class="btn-sm primary" href="cetak.html">Lanjut ke Pratinjau QR</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const f = btn.dataset.filter;
+                document.querySelectorAll('#surat-rows tr').forEach(tr => {
+                    tr.style.display = (f === 'all' || tr.dataset.jenis === f) ? '' : 'none';
+                });
+            });
+        });
+        function openIssueModal() { document.getElementById('modal').classList.remove('hidden'); }
+        function closeIssueModal() { document.getElementById('modal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
+

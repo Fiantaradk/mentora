@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototipe Mentora — Pratinjau Surat Pengantar &amp; QR</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="../../image/logo.png" alt="Logo UDINUS" />
+                <div>
+                    <div class="brand-title">MENTORA</div>
+                    <div class="brand-sub">FTC · UDINUS</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Penerbitan Surat</a>
+                <a href="cetak.html" class="active">Pratinjau Surat &amp; QR</a>
+                <a href="verifikasi.html">Verifikasi Publik</a>
+            </nav>
+            <div class="sidebar-note">
+                <strong>Prototipe Tugas 4</strong><br />
+                Tata letak surat pengantar dengan area QR Code terenkripsi (simulasi statis).
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1>Pratinjau Surat Pengantar &amp; QR Verifikasi</h1>
+                    <p>Ilustrasi dokumen resmi yang memuat kode verifikasi AES-256-GCM</p>
+                </div>
+                <div class="header-actions">
+                    <a class="btn-sm primary" href="verifikasi.html?state=valid">Uji Verifikasi QR</a>
+                    <button class="btn-sm" type="button" onclick="window.print()">Cetak</button>
+                </div>
+            </header>
+
+            <section class="paper">
+                <div class="paper-head">
+                    <img src="../../image/logo.png" alt="Logo UDINUS" />
+                    <div>
+                        <div class="univ">UNIVERSITAS DIAN NUSWANTORO</div>
+                        <div class="fak">FAKULTAS TEKNOLOGI CERDAS</div>
+                        <div class="addr">Jl. Imam Bonjol No. 207 Semarang · Prototipe Tata Letak</div>
+                    </div>
+                </div>
+
+                <div class="paper-date">Semarang, 21 Desember 2026</div>
+                <table class="meta-table">
+                    <tr><td width="90">Nomor</td><td>: 045/FTC-UDINUS/KP/XII/2026</td></tr>
+                    <tr><td>Lamp.</td><td>: Proposal Kerja Praktik</td></tr>
+                    <tr><td>Hal</td><td>: <strong><u>Permohonan Kerja Praktik</u></strong></td></tr>
+                </table>
+
+                <p>Kepada<br /><strong>Yth. Pimpinan PT Nusantara Digital</strong><br />Semarang</p>
+                <p>Dengan hormat,<br />
+                Sehubungan dengan prasyarat Tugas Akhir di Fakultas Teknologi Cerdas Universitas Dian Nuswantoro, bersama ini kami memohon izin agar mahasiswa berikut dapat melaksanakan Kerja Praktik:</p>
+
+                <table class="mhs-table">
+                    <thead>
+                        <tr><th>No</th><th>Nama</th><th>NIM</th><th>Program Studi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td align="center">1</td><td>Elfiantara Dwi Kurniawan</td><td>A11.2026.16750</td><td>Teknik Informatika S-1</td></tr>
+                    </tbody>
+                </table>
+
+                <p>Periode yang diajukan adalah <strong>1 Februari 2027</strong> hingga <strong>31 Mei 2027</strong>. Atas perhatian dan kerja sama Bapak/Ibu, kami mengucapkan terima kasih.</p>
+
+                <div class="sig-row">
+                    <div>
+                        <p>Hormat kami,<br />Dekan Fakultas Teknologi Cerdas</p>
+                        <div class="sig-space"></div>
+                        <p><strong><u>Pejabat Penandatangan</u></strong><br />NPP. (data simulasi)</p>
+                    </div>
+                    <div class="qr-box">
+                        <svg viewBox="0 0 120 120" width="96" height="96" aria-label="Ilustrasi QR Code">
+                            <rect width="120" height="120" fill="#ffffff" />
+                            <rect x="8" y="8" width="32" height="32" fill="#111" /><rect x="14" y="14" width="20" height="20" fill="#fff" /><rect x="18" y="18" width="12" height="12" fill="#111" />
+                            <rect x="80" y="8" width="32" height="32" fill="#111" /><rect x="86" y="14" width="20" height="20" fill="#fff" /><rect x="90" y="18" width="12" height="12" fill="#111" />
+                            <rect x="8" y="80" width="32" height="32" fill="#111" /><rect x="14" y="86" width="20" height="20" fill="#fff" /><rect x="18" y="90" width="12" height="12" fill="#111" />
+                            <rect x="48" y="12" width="8" height="8" fill="#111" /><rect x="64" y="12" width="8" height="8" fill="#111" />
+                            <rect x="48" y="28" width="16" height="8" fill="#111" /><rect x="48" y="48" width="24" height="8" fill="#111" />
+                            <rect x="12" y="52" width="12" height="12" fill="#111" /><rect x="32" y="48" width="8" height="20" fill="#111" />
+                            <rect x="80" y="48" width="12" height="12" fill="#111" /><rect x="100" y="56" width="12" height="12" fill="#111" />
+                            <rect x="52" y="68" width="8" height="16" fill="#111" /><rect x="68" y="64" width="12" height="8" fill="#111" />
+                            <rect x="48" y="96" width="16" height="8" fill="#111" /><rect x="76" y="84" width="12" height="24" fill="#111" />
+                            <rect x="96" y="88" width="16" height="8" fill="#111" /><rect x="100" y="104" width="12" height="8" fill="#111" />
+                        </svg>
+                        <div class="qr-cap">Scan QR untuk verifikasi<br />keaslian surat (simulasi)</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+
