@@ -1,0 +1,50 @@
+name: Deploy Tugas 4 Prototype to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'public/tugas kripto/prototipe_tugas4/**'
+      - 'public/image/logo.png'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static prototype artifact
+        run: |
+          mkdir -p _site
+          cp -r "public/tugas kripto/prototipe_tugas4/"* _site/
+          cp "public/image/logo.png" _site/logo.png
+          sed -i 's|../../image/logo.png|logo.png|g' _site/*.html
+          touch _site/.nojekyll
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
