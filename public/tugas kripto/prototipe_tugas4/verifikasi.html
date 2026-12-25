@@ -118,6 +118,7 @@
         }
         const params = new URLSearchParams(window.location.search);
         if (params.get('state') === 'valid') setState('valid');
+        if (params.get('state') === 'tampered') simulateTamper();
     </script>
 </body>
 </html>
